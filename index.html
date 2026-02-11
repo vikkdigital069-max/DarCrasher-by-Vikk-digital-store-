@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DarCrasger</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#000;
+    color:#fff;
+    overflow:hidden;
+}
+
+/* ================= LOGIN ================= */
+
+#loginPage{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:350px;
+    text-align:center;
+}
+
+.profile-img{
+    width:170px;
+    height:170px;
+    border-radius:50%;
+    border:2px solid #fff;
+    object-fit:cover;
+}
+
+.by-text{
+    margin-top:15px;
+    font-size:20px;
+}
+
+.login-box{
+    margin-top:40px;
+    border:2px solid #fff;
+    border-radius:30px;
+    padding:30px 20px;
+}
+
+.login-title{
+    font-size:26px;
+    margin-bottom:25px;
+}
+
+.input-group{
+    display:flex;
+    align-items:center;
+    border:2px solid #fff;
+    border-radius:50px;
+    padding:10px 15px;
+    margin-bottom:20px;
+}
+
+.input-group img{
+    width:28px;
+    height:28px;
+    margin-right:10px;
+}
+
+.input-group input{
+    background:transparent;
+    border:none;
+    outline:none;
+    color:#fff;
+    font-size:16px;
+    width:100%;
+}
+
+.login-btn{
+    width:100%;
+    padding:18px;
+    border:none;
+    border-radius:50px;
+    font-size:24px;
+    background:#fff;
+    color:#000;
+    cursor:pointer;
+}
+
+.dev-text{
+    margin-top:35px;
+    font-size:18px;
+}
+
+/* ================= LOADING ================= */
+
+#loadingScreen{
+    display:none;
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:#000;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+}
+
+.loading-box{
+    width:85%;
+    max-width:650px;
+    height:280px;
+    border:2px solid #fff;
+    border-radius:40px;
+    overflow:hidden;
+}
+
+.loading-box video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.loading-text{
+    margin-top:60px;
+    font-size:60px;
+}
+
+/* ================= DASHBOARD ================= */
+
+#dashboard{
+    display:none;
+    padding:25px;
+}
+
+.profile-box{
+    border:2px solid #fff;
+    border-radius:40px;
+    padding:25px;
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+
+.profile-box img{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    border:2px solid #fff;
+}
+
+.profile-info h1{
+    font-size:40px;
+}
+
+.profile-info p{
+    font-size:22px;
+}
+
+.video-box{
+    margin-top:40px;
+    border:2px solid #fff;
+    border-radius:40px;
+    height:320px;
+    overflow:hidden;
+}
+
+.video-box video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.button-area{
+    margin-top:40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.left-btn{
+    padding:12px 20px;
+    border-radius:25px;
+    border:1px solid #fff;
+    background:#111;
+    color:#fff;
+    cursor:pointer;
+}
+
+.center-btn{
+    padding:14px 30px;
+    border-radius:30px;
+    border:none;
+    background:#fff;
+    color:#000;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.right-group button{
+    padding:12px 18px;
+    border-radius:25px;
+    border:1px solid #fff;
+    background:#111;
+    color:#fff;
+    cursor:pointer;
+    margin-left:8px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+<div class="container">
+
+    <img src="dar.jpg" class="profile-img">
+    <div class="by-text">By:darcrasher_0</div>
+
+    <div class="login-box">
+        <div class="login-title">Please a log-in</div>
+
+        <div class="input-group">
+            <img src="j1.jpg">
+            <input type="text" id="username">
+        </div>
+
+        <div class="input-group">
+            <img src="j2.jpg">
+            <input type="password" id="password">
+        </div>
+
+        <button class="login-btn" onclick="login()">Login</button>
+    </div>
+
+    <div class="dev-text">Dev:Vikk.digital.id</div>
+
+</div>
+</div>
+
+<!-- LOADING -->
+<div id="loadingScreen">
+    <div class="loading-box">
+        <video id="introVideo">
+            <source src="secreen.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="loading-text">DarCrasger</div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+
+    <div class="profile-box">
+        <img src="dar.jpg">
+        <div class="profile-info">
+            <h1 id="displayUser"></h1>
+            <p>Role: <span id="displayRole"></span></p>
+        </div>
+    </div>
+
+    <div class="video-box">
+        <video autoplay muted loop>
+            <source src="secreen.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="button-area">
+        <button class="left-btn" onclick="logout()">Logout</button>
+
+        <button class="center-btn" onclick="sendBug()">Send Bug</button>
+
+        <div class="right-group">
+            <button onclick="createAccount('Admin')">Admin</button>
+            <button onclick="createAccount('Reseller')">Reseller</button>
+            <button onclick="createAccount('User')">User</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+let currentRole = "";
+
+/* LOGIN FUNCTION */
+function login(){
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if(user === "Vikk" && pass === "201312"){
+        currentRole = "Owner";
+    } else if(user !== "" && pass !== ""){
+        currentRole = "User";
+    } else {
+        alert("Isi username dan password!");
+        return;
+    }
+
+    document.getElementById("loginPage").style.display="none";
+    document.getElementById("loadingScreen").style.display="flex";
+
+    const video = document.getElementById("introVideo");
+    video.play();
+
+    video.onended = function(){
+        document.getElementById("loadingScreen").style.display="none";
+        document.getElementById("dashboard").style.display="block";
+        document.getElementById("displayUser").innerText = user;
+        document.getElementById("displayRole").innerText = currentRole;
+        document.body.style.overflow="auto";
+    };
+}
+
+/* LOGOUT */
+function logout(){
+    location.reload();
+}
+
+/* SEND BUG */
+function sendBug(){
+    window.open("https://t.me/+hBAl9L0i2OU0Nzll", "_blank");
+}
+
+/* CREATE ACCOUNT */
+function createAccount(role){
+    if(currentRole !== "Owner"){
+        alert("Hanya Owner yang bisa membuat akun!");
+        return;
+    }
+    alert("Akun " + role + " berhasil dibuat!");
+}
+</script>
+
+</body>
+</html>
